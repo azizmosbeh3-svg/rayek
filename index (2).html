@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#211a3d">
+<title>Sawt el Jomhour — La voix du public</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4fb;--surface:#fff;--ink:#211a3d;--muted:#706987;--line:#e5e0ef;--purple:#38277d;--purple2:#4d3b9b;--yellow:#ffd04a;--soft:#eeeafa;--green:#21845d;--red:#c64747;--shadow:0 14px 40px #25164c0c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "DM Sans",sans-serif}button,input{font:inherit}button{cursor:pointer}.wrap{width:min(1080px,calc(100% - 40px));margin:auto}
+header{background:var(--purple);color:#fff;overflow:hidden;position:relative}header:after{content:"";position:absolute;width:480px;height:480px;border:1px solid #ffffff20;border-radius:50%;right:-150px;top:-240px;box-shadow:0 0 0 55px #ffffff08,0 0 0 110px #ffffff06}
+.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0;position:relative;z-index:1}.brand{font:700 18px "Space Grotesk";letter-spacing:-.5px}.brand span{color:var(--yellow)}nav{display:flex;gap:22px}nav a{color:#e6e1f8;text-decoration:none;font-size:13px}nav a:hover{color:var(--yellow)}
+.hero{padding:60px 0 72px;position:relative;z-index:1}.eyebrow{color:var(--yellow);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase}.hero h1{font:700 clamp(43px,8vw,78px)/.98 "Space Grotesk";letter-spacing:-4px;max-width:750px;margin:18px 0}.hero p{color:#e4dff3;font-size:18px;max-width:590px;margin:0 0 26px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:700;text-decoration:none;transition:.2s}.btn:hover{transform:translateY(-2px)}.primary{background:var(--yellow);color:var(--ink)}.secondary{background:var(--soft);color:var(--purple)}.darkbtn{background:var(--purple);color:white}.hero .wave{display:flex;align-items:center;gap:5px;height:40px;margin-top:42px}.wave i{display:block;width:5px;border-radius:8px;background:var(--yellow);opacity:.9}
+main{padding:28px 0 70px}.section{padding:35px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px}.kicker{font-size:11px;color:var(--purple2);font-weight:700;letter-spacing:1.8px;text-transform:uppercase}.section h2{font:700 clamp(25px,4vw,34px)/1.1 "Space Grotesk";letter-spacing:-1px;margin:7px 0}.sub{color:var(--muted);margin:0;max-width:650px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.grid.two{grid-template-columns:repeat(2,1fr)}.card{background:var(--surface);border:1px solid var(--line);border-radius:19px;padding:21px;box-shadow:var(--shadow)}.card h3{font:700 17px "Space Grotesk";margin:0 0 7px}.card p{color:var(--muted);margin:0}.icon{width:38px;height:38px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:19px;margin-bottom:15px}
+.demo-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}.demo-card{padding:24px}.demo-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.live{font-size:11px;color:var(--green);font-weight:700;background:#e7f5ee;padding:6px 10px;border-radius:20px}.samples{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.chip{background:var(--soft);border:1px solid transparent;color:var(--purple);padding:8px 12px;border-radius:999px;font-size:12px}.chip:hover{border-color:#b9addf}.entry{display:flex;gap:8px}.entry input{min-width:0;flex:1;border:1px solid var(--line);background:#fbfaff;border-radius:999px;padding:12px 16px;outline:none;color:var(--ink)}.entry input:focus{border-color:var(--purple2);box-shadow:0 0 0 3px #4d3b9b18}.mic{width:46px;flex:none;border:0;border-radius:50%;background:var(--soft);color:var(--purple);font-size:18px}.mic.recording{background:#ffe6e6;color:var(--red);animation:pulse 1s infinite}@keyframes pulse{50%{box-shadow:0 0 0 7px #e45b5b20}}.hint{font-size:11px;color:var(--muted);margin:10px 0 0}.feed{display:flex;flex-direction:column;gap:9px;margin-top:18px;max-height:420px;overflow:auto}.review{padding:13px 14px;border-radius:14px;background:#f8f6fc;border:1px solid var(--line)}.review-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:5px}.tag{font-size:10px;font-weight:700;border-radius:20px;padding:4px 8px;background:#eae5f8;color:var(--purple)}.tag.negative{background:#fdeaea;color:var(--red)}.tag.positive{background:#e5f4ec;color:var(--green)}.review p{margin:0;font-size:13px;overflow-wrap:anywhere}.empty{padding:28px 12px;text-align:center;color:var(--muted);font-size:13px;border:1px dashed var(--line);border-radius:14px}
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}.metric{background:#f8f6fc;border-radius:14px;padding:14px}.metric strong{font:700 28px "Space Grotesk";display:block}.metric span{font-size:11px;color:var(--muted)}.bars{display:flex;flex-direction:column;gap:12px;margin:16px 0}.barrow{display:grid;grid-template-columns:90px 1fr 30px;gap:8px;align-items:center;font-size:12px}.track{height:9px;background:#eeeaf6;border-radius:20px;overflow:hidden}.fill{height:100%;background:var(--purple2);border-radius:20px}.priority{background:#fff8df;border:1px solid #f4e4a9;border-radius:14px;padding:14px;font-size:13px;margin-top:16px}.priority strong{display:block;margin-bottom:4px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.smallbtn{font-size:12px;padding:9px 13px}.table-wrap{overflow-x:auto}.data-table{width:100%;border-collapse:collapse;min-width:550px;background:white;border-radius:14px;overflow:hidden}.data-table th,.data-table td{text-align:left;padding:13px;border-bottom:1px solid var(--line);font-size:13px}.data-table th{background:var(--soft);font-weight:700}.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.flow-item{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;position:relative}.flow-item b{display:block;font:700 14px "Space Grotesk";margin-bottom:5px}.flow-item span{font-size:12px;color:var(--muted)}.num{width:25px;height:25px;display:grid;place-items:center;background:var(--yellow);border-radius:50%;font-weight:700;font-size:12px;margin-bottom:12px}.ethics{border-left:3px solid var(--yellow);padding-left:15px}
+footer{background:#211a3d;color:#c9c3df;padding:26px 0;font-size:12px}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#211a3d;color:white;padding:11px 16px;border-radius:99px;font-size:12px;transition:.25s;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){nav{display:none}.hero{padding:48px 0 55px}.demo-layout{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr 1fr}.section-head{display:block}.section-head .sub{margin-top:8px}}
+@media(max-width:480px){.wrap{width:calc(100% - 28px)}.grid,.grid.two{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}.hero h1{letter-spacing:-2px}.entry input{font-size:13px}.card{padding:18px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top"><div class="brand">SAWT <span>EL JOMHOUR</span></div><nav><a href="#probleme">Le projet</a><a href="#demo">Démo interactive</a><a href="#fonctionnement">Fonctionnement</a><a href="#responsabilite">Responsabilité</a></nav></div>
+  <div class="hero"><div class="eyebrow">La voix du public · L'événement de demain</div><h1>Votre public a quelque chose à dire.</h1><p>Après un match ou un festival, transformez les avis des visiteurs en priorités concrètes pour améliorer la prochaine édition.</p><a class="btn primary" href="#demo">Tester la démo <span>→</span></a>
+   <div class="wave" aria-hidden="true"><i style="height:10px"></i><i style="height:22px"></i><i style="height:34px"></i><i style="height:17px"></i><i style="height:39px"></i><i style="height:26px"></i><i style="height:13px"></i><i style="height:30px"></i><i style="height:40px"></i><i style="height:19px"></i><i style="height:12px"></i><i style="height:33px"></i><i style="height:22px"></i><i style="height:28px"></i><i style="height:10px"></i><i style="height:24px"></i><i style="height:37px"></i><i style="height:16px"></i></div>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <section class="section" id="probleme"><div class="section-head"><div><div class="kicker">01 · Le constat</div><h2>Du ressenti à l'action.</h2></div><p class="sub">Les formulaires sont longs et les commentaires dispersés. Sawt el Jomhour donne au public un moyen simple de s'exprimer.</p></div>
+  <div class="grid two">
+   <article class="card"><div class="icon">🎤</div><h3>Écouter</h3><p>Le visiteur scanne un QR code et laisse une courte note vocale ou écrite, dans sa langue.</p></article>
+   <article class="card"><div class="icon">🧠</div><h3>Comprendre</h3><p>Les avis sont classés par thème et par ton. Les signalements de sécurité sont mis en évidence.</p></article>
+   <article class="card"><div class="icon">📊</div><h3>Décider</h3><p>L'organisateur voit les tendances, les problèmes récurrents et les priorités proposées.</p></article>
+   <article class="card"><div class="icon">📣</div><h3>Communiquer</h3><p>Un brouillon de publication explique au public ce qui sera amélioré pour la prochaine édition.</p></article>
+  </div>
+ </section>
+ <section class="section" id="demo"><div class="section-head"><div><div class="kicker">02 · Démo interactive</div><h2>Écoutez le public.</h2></div><p class="sub">Ajoutez des avis fictifs ou écrivez votre propre commentaire. Le tableau de bord se met à jour automatiquement.</p></div>
+  <div class="demo-layout">
+   <div class="card demo-card">
+    <div class="demo-top"><h3>Festival d'été · Avis visiteurs</h3><span class="live">● Démo active</span></div>
+    <p class="sub" style="font-size:13px">Essayez un exemple ou saisissez un avis en français, anglais ou derja tunisienne.</p>
+    <div class="samples">
+     <button class="chip" type="button">L'ambiance kanet tayara, la musique top !</button>
+     <button class="chip" type="button">Attente trop longue à l'entrée</button>
+     <button class="chip" type="button">Ma famech blayes bech npark</button>
+     <button class="chip" type="button">Les prix de la bouffe sont trop chers</button>
+     <button class="chip" type="button">Organisation mli7a, staff gentil</button>
+     <button class="chip" type="button">Bousculade près de la scène, c'est dangereux</button>
+    </div>
+    <form class="entry" id="reviewForm"><input id="reviewInput" maxlength="500" placeholder="Écrivez l'avis d'un visiteur…" aria-label="Avis d'un visiteur" required><button class="btn darkbtn" type="submit">Ajouter</button><button class="mic" type="button" id="micBtn" title="Dicter un avis" aria-label="Dicter un avis">🎙</button></form>
+    <p class="hint" id="voiceHint">La dictée utilise la reconnaissance vocale du navigateur si elle est disponible. Aucun audio n'est envoyé par cette démo.</p>
+    <div class="feed" id="feed" aria-live="polite"><div class="empty" id="emptyFeed">Aucun avis pour le moment.<br>Ajoutez un avis pour commencer l'analyse.</div></div>
+   </div>
+   <aside class="card demo-card">
+    <div class="demo-top"><h3>Tableau de bord</h3><span class="tag">Temps réel</span></div>
+    <div class="stats-grid">
+     <div class="metric"><strong id="total">0</strong><span>AVIS REÇUS</span></div>
+     <div class="metric"><strong id="positive">0%</strong><span>AVIS POSITIFS</span></div>
+     <div class="metric"><strong id="issues">0</strong><span>POINTS À AMÉLIORER</span></div>
+     <div class="metric"><strong id="alerts">0</strong><span>ALERTES SÉCURITÉ</span></div>
+    </div>
+    <h3 style="font-size:14px;margin-top:18px">Avis par thème</h3><div class="bars" id="bars"><p class="hint">Les résultats apparaîtront ici.</p></div>
+    <div class="priority" id="priority"><strong>Priorité proposée</strong>En attente des premiers avis.</div>
+    <div class="actions"><button class="btn secondary smallbtn" id="exportBtn" type="button">↓ Exporter CSV</button><button class="btn secondary smallbtn" id="resetBtn" type="button">Réinitialiser</button></div>
+   </aside>
+  </div>
+ </section>
+ <section class="section"><div class="section-head"><div><div class="kicker">03 · Approche IA</div><h2>Un agent IA + RAG.</h2></div><p class="sub">L'approche envisagée combine analyse des avis et consultation des documents propres à chaque événement.</p></div>
+  <div class="table-wrap"><table class="data-table"><thead><tr><th>Approche</th><th>Pour Sawt el Jomhour ?</th></tr></thead><tbody>
+   <tr><td><b>Agent IA + RAG</b></td><td><b>Retenu.</b> L'agent choisit l'action (classer, alerter, résumer, rédiger). Le RAG lui donne le programme, le plan du lieu et les anciens bilans.</td></tr>
+   <tr><td>RAG seul</td><td>Retrouve des informations, mais ne décide pas quand alerter.</td></tr><tr><td>Agent seul</td><td>Sans les documents de l'événement, il interprète mal les avis.</td></tr><tr><td>Multi-agents</td><td>Les tâches se suivent simplement : plusieurs agents coûteraient plus sans gain suffisant.</td></tr>
+  </tbody></table></div>
+ </section>
+ <section class="section" id="fonctionnement"><div class="section-head"><div><div class="kicker">04 · Parcours des données</div><h2>Comment ça fonctionne ?</h2></div><p class="sub">De la collecte à la décision, chaque étape a un rôle précis et une validation humaine reste prévue.</p></div>
+  <div class="flow">
+   <div class="flow-item"><div class="num">1</div><b>Collecter</b><span>Notes vocales, programme, plan et anciens bilans.</span></div>
+   <div class="flow-item"><div class="num">2</div><b>Transcrire</b><span>Audio converti en texte (derja, français, anglais), puis anonymisé.</span></div>
+   <div class="flow-item"><div class="num">3</div><b>Analyser</b><span>Classement par thème et tonalité ; repérage des urgences.</span></div>
+   <div class="flow-item"><div class="num">4</div><b>Vérifier</b><span>Comparaison avec les documents de l'événement via RAG.</span></div>
+   <div class="flow-item"><div class="num">5</div><b>Proposer</b><span>Bilan, priorités et brouillon de publication.</span></div>
+   <div class="flow-item"><div class="num">6</div><b>Valider</b><span>L'organisateur vérifie et corrige les propositions.</span></div>
+   <div class="flow-item"><div class="num">7</div><b>Agir</b><span>Améliorations décidées pour la prochaine édition.</span></div>
+   <div class="flow-item"><div class="num">+</div><b>Outiller</b><span>QR codes, base documentaire, tableau de bord et alertes.</span></div>
+  </div>
+ </section>
+ <section class="section"><div class="section-head"><div><div class="kicker">05 · Exemple d'utilisation</div><h2>Un festival, le lendemain.</h2></div></div>
+  <div class="card"><ol style="margin:0;padding-left:20px"><li>Les visiteurs scannent un QR code à la sortie et parlent pendant 20 secondes.</li><li>L'application transcrit et anonymise les avis.</li><li>L'agent remarque que l'attente à l'entrée revient souvent, alors que l'ambiance est appréciée.</li><li>L'organisateur valide la priorité : ajouter une deuxième entrée.</li><li>Il publie le message proposé avant la prochaine édition.</li></ol><p style="margin-top:14px"><b>Exemple de publication :</b> « Vous avez aimé l'ambiance et trouvé l'attente trop longue. Pour la prochaine édition, nous ajoutons une deuxième entrée. À bientôt ! »</p></div>
+ </section>
+ <section class="section" id="responsabilite"><div class="section-head"><div><div class="kicker">06 · Confiance et responsabilité</div><h2>Une IA utile, avec des limites claires.</h2></div></div>
+  <div class="grid two"><article class="card"><div class="icon">🔧</div><h3>Contrainte technique et économique</h3><p>Le bruit gêne la transcription et chaque audio a un coût. Mesures : notes de 30 secondes maximum, demande de répétition si l'audio est inaudible et traitement groupé.</p></article><article class="card"><div class="icon">🛡️</div><h3>Enjeu éthique</h3><p>La voix est une donnée personnelle et un résumé peut cacher les avis minoritaires. Mesures : consentement, suppression de l'audio après transcription, anonymisation et vérification humaine des alertes.</p></article></div>
+  <p class="hint ethics" style="margin-top:16px">Important : cette page est un prototype pédagogique. L'analyse actuelle utilise des règles et mots-clés dans le navigateur ; elle n'appelle pas encore de véritable modèle IA, ne stocke pas les avis sur un serveur et ne transmet aucun audio.</p>
+ </section>
+</main>
+<footer><div class="wrap"><span>Projet de Marketing Digital · ESSECT Tunis · 2026</span><span>Sawt el Jomhour — Mohamed Aziz Mesbeh</span></div></footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const categories=[
+ ['Sécurité',/danger|bouscul|bagarre|bless|feu|khatar|unsafe|safety|accident|poussé/i],
+ ['Entrée',/attente|entr[ée]|file|queue|saff|wait|line|ticket/i],
+ ['Parking',/park|transport|route|voiture|stationnement/i],
+ ['Prix',/prix|cher|ghali|soum|expensive|cost|price/i],
+ ['Ambiance',/ambiance|musique|spectacle|show|jaw|music|atmosphere/i],
+ ['Organisation',/organis|staff|propre|toilet|clean|service|équipe/i]
+];
+const negative=/attente|longu|cher|ghali|ma ?famech|mafamech|danger|bouscul|bagarre|nul|mauvais|khayb|sale|pas |expensive|bad|poor|unsafe|dirty|overpriced|slow/i;
+const positive=/top|tayar|bien|mli7|gentil|super|behi|bravo|aim|great|good|excellent|love|amazing|nice|wonderful/i;
+let reviews=[];
+const $=id=>document.getElementById(id);
+function classify(text){
+ const found=categories.find(c=>c[1].test(text));
+ const category=found?found[0]:'Autre';
+ const tone=negative.test(text)?'negative':positive.test(text)?'positive':'neutral';
+ return {category,tone,alert:category==='Sécurité'};
+}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function notify(message){const t=$('toast');t.textContent=message;t.classList.add('show');clearTimeout(notify.timer);notify.timer=setTimeout(()=>t.classList.remove('show'),2400);}
+function addReview(text){
+ text=text.trim();if(!text)return;
+ const result=classify(text);
+ reviews.unshift({text, ...result, date:new Date().toISOString()});
+ render();$('reviewInput').value='';
+ if(result.alert)notify('⚠ Signalement sécurité : vérification humaine nécessaire.');
+}
+function render(){
+ $('total').textContent=reviews.length;
+ const pos=reviews.filter(r=>r.tone==='positive').length;
+ $('positive').textContent=reviews.length?Math.round(pos/reviews.length*100)+'%':'0%';
+ $('issues').textContent=reviews.filter(r=>r.tone==='negative').length;
+ $('alerts').textContent=reviews.filter(r=>r.alert).length;
+ const counts={};reviews.forEach(r=>{counts[r.category]=(counts[r.category]||0)+1});
+ const entries=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+ $('bars').innerHTML=entries.length?entries.map(([name,count])=>`<div class="barrow"><span>${escapeHTML(name)}</span><div class="track"><div class="fill" style="width:${count/reviews.length*100}%"></div></div><b>${count}</b></div>`).join(''):'<p class="hint">Les résultats apparaîtront ici.</p>';
+ const problems={};reviews.filter(r=>r.tone==='negative').forEach(r=>problems[r.category]=(problems[r.category]||0)+1);
+ const top=Object.entries(problems).sort((a,b)=>(b[0]==='Sécurité')-(a[0]==='Sécurité')||b[1]-a[1])[0];
+ $('priority').innerHTML=top?`<strong>Priorité proposée : ${escapeHTML(top[0])}</strong>${top[0]==='Sécurité'?'Un signalement de sécurité a été reçu. Une personne doit vérifier la situation immédiatement.':`Ce thème compte ${top[1]} avis négatif(s). Vérifiez les commentaires et préparez une action corrective.`}<br><br><b>Brouillon :</b> « Merci pour vos avis ! Nous travaillons sur le point “${escapeHTML(top[0].toLowerCase())}” pour la prochaine édition. »`:'<strong>Priorité proposée</strong>Aucun problème négatif signalé pour le moment.';
+ $('feed').innerHTML=reviews.length?reviews.map(r=>`<article class="review"><div class="review-head"><span class="tag">${escapeHTML(r.category)}</span><span class="tag ${r.tone}">${r.tone==='positive'?'Positif':r.tone==='negative'?'Négatif':'À vérifier'}</span></div><p>${escapeHTML(r.text)}</p>${r.alert?'<p style="color:#c64747;font-weight:700;margin-top:7px">⚠ Alerte sécurité à vérifier</p>':''}</article>`).join(''):'<div class="empty">Aucun avis pour le moment.<br>Ajoutez un avis pour commencer l’analyse.</div>';
+}
+$('reviewForm').addEventListener('submit',e=>{e.preventDefault();addReview($('reviewInput').value)});
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>addReview(b.textContent)));
+$('resetBtn').addEventListener('click',()=>{if(!reviews.length){notify('Aucun avis à supprimer.');return}if(confirm('Supprimer tous les avis de cette session ?')){reviews=[];render();notify('Les avis de cette session ont été supprimés.')}});
+$('exportBtn').addEventListener('click',()=>{
+ if(!reviews.length){notify('Ajoutez au moins un avis avant l’export.');return}
+ const rows=[['Avis','Thème','Tonalité','Alerte sécurité','Date'],...reviews.map(r=>[r.text,r.category,r.tone,r.alert?'Oui':'Non',r.date])];
+ const csv='\ufeff'+rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\n');
+ const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));const a=document.createElement('a');a.href=url;a.download='sawt-el-jomhour-avis.csv';a.click();URL.revokeObjectURL(url);
+});
+const mic=$('micBtn');let recognition=null;
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SpeechRecognition){
+ recognition=new SpeechRecognition();recognition.lang='fr-FR';recognition.interimResults=false;recognition.maxAlternatives=1;
+ recognition.onstart=()=>{mic.classList.add('recording');mic.textContent='■';$('voiceHint').textContent='Je vous écoute… Parlez clairement puis attendez la transcription.'};
+ recognition.onend=()=>{mic.classList.remove('recording');mic.textContent='🎙';$('voiceHint').textContent='Dictée terminée. Vous pouvez corriger le texte avant de l’ajouter.'};
+ recognition.onerror=e=>{notify('Dictée indisponible : '+e.error);};
+ recognition.onresult=e=>{$('reviewInput').value=e.results[0][0].transcript;$('reviewInput').focus()};
+ mic.addEventListener('click',()=>{try{recognition.start()}catch(e){notify('La dictée est déjà en cours.')}});
+}else{
+ mic.disabled=true;mic.style.opacity='.45';$('voiceHint').textContent='La dictée vocale n’est pas prise en charge par ce navigateur. Utilisez la saisie texte.';
+}
+render();
+</script>
+</body>
+</html>
